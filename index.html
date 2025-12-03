@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            color: #333;
+            animation: fadeIn 1s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        header {
+            background: #333;
+            color: #fff;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+            transition: background 0.3s ease;
+        }
+        header:hover {
+            background: #555;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        nav h1 {
+            margin: 0;
+            transition: transform 0.3s ease;
+        }
+        nav h1:hover {
+            transform: scale(1.1);
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+        }
+        nav ul li {
+            margin-left: 2rem;
+        }
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        nav ul li a:hover {
+            color: #4CAF50;
+        }
+        section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            animation: slideUp 1s ease-out;
+        }
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        #hero {
+            background: #f4f4f4;
+            text-align: center;
+            padding-top: 6rem;
+        }
+        #hero h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: bounceIn 1s ease-out;
+        }
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        #hero p {
+            font-size: 1.2rem;
+            animation: fadeInUp 1s ease-out 0.5s both;
+        }
+        @keyframes fadeInUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        #about {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+        #about img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        #about img:hover {
+            transform: scale(4.5);
+        }
+        #projects {
+            background: #f4f4f4;
+        }
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .project {
+            background: #fff;
+            padding: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .project:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        .project img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        #experience {
+            background: #fff;
+        }
+        .experience-item {
+            margin-bottom: 2rem;
+            border-left: 4px solid #333;
+            padding-left: 1rem;
+            transition: border-left-color 0.3s ease;
+        }
+        .experience-item:hover {
+            border-left-color: #4CAF50;
+        }
+        #social {
+            text-align: center;
+            background: #33333381;
+            color: #fff;
+        }
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            font-size: 2rem;
+        }
+        .social-icons a {
+            transition: transform 0.3s ease;
+        }
+        .social-icons a:hover {
+            transform: scale(1.2);
+        }
+        #contact {
+            text-align: center;
+        }
+        form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 0.5rem;
+            margin-bottom: 1rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            transition: border-color 0.3s ease;
+        }
+        input:focus, textarea:focus {
+            border-color: #4CAF50;
+            outline: none;
+        }
+        button {
+            background: #333333;
+            color: #fff;
+            border: none;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: background 0.3s ease;
+        }
+        button:hover {
+            background: #4CAF50;
+        }
+        @media (max-width: 768px) {
+            #about {
+                flex-direction: column;
+                text-align: center;
+            }
+            nav ul {
+                display: none;
+            }
+        }
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+        }
+        .modal-content {
+            position: relative;
+            margin: 5% auto;
+            width: 80%;
+            max-width: 800px;
+            height: 80%;
+        }
+        .modal-content iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        .close {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            color: #fff;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            background: #333;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .close:hover {
+            background: #555;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <h1></h1>
+            <ul>
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#social">Connect</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="hero">
+        <h2>HARSHAL NINAWE</h2>
+        <p>Web Developer | Data Analyst | Artificial Intelligence | UI/UX Designer</p>
+    </section>
+
+    <section id="about">
+        <img src="IMG_7878.JPG" alt="Profile Picture">
+        <div>
+            <h2>About Me</h2>
+            <p>I’m Harshal Ninawe, a passionate Web Developer and UI/UX Designer with experience in HTML, CSS, JavaScript, and Canva-based design. I specialize in creating responsive, user-friendly, and visually engaging websites.
+
+Along with web development, I have a strong interest in Data Analysis and Artificial Intelligence, where I enjoy exploring data-driven insights and innovative AI concepts. My enthusiasm for technology and design helps me blend creativity with logic to craft impactful digital experiences.</p>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2>My Projects</h2>
+        <div class="project-grid">
+            <div class="project">
+                <img src="map.jpg" alt="Project 1">
+                <h3><b>DISHAA</b>- Virtual Campus Map</h3>
+                <p>Project made for college campus interaction. It helps new people, visitors to explore the college and find the place they wish to go. It also has inside buildin feature that is use to map inside blocks and classrooms.</p>
+                <a href="https://60xgpwfpdnkydnwcoxeqpg.on.drv.tw/www.GHRCEMcampusMap.com/Minor/" target="_blank">Dishaa Website</a>
+            </div>
+            <div class="project">
+                <img src="Bill.jpg" alt="Project 2">
+                <h3>Restaurant Bill Generator App</h3>
+                <p>Restaurant Bill Generator web application for "Zaika Kitchen & Dining". Its core function is to manage restaurant operations, including creating customer Orders, tracking Recent Orders, viewing the Menu, and managing dishes (Add / Remove Dish). It was developed by Mr. Harshal Ninawe as a portfolio project.</p>
+                <a href="https://restaurantbillgenerator.vercel.app/" target="_blank">Restaurant Bill Generator Website</a>
+            </div>
+            <div class="project">
+                <img src="Recipe.jpg" alt="Project 3">
+                <h3><b>COOK-BOOK</b> Recipe Sharing Website</h3>
+                <p>This is a simple Recipe Sharing website where users can submit their favorite recipes, browse through a collection of recipes, and save their favorite ones. The website is built using HTML, CSS, and JavaScript, with a focus on user-friendly design and seamless navigation.</p>
+                <a href="https://rec-client-frontend.vercel.app/" target="_blank">Recipe Sharing Website</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience">
+        <h2>Experience</h2>
+        <div class="experience-item">
+            <h3>Web Development Intern</h3>
+            <p>VaultOfCodes.in | 01/06/2025 - 01/07/2025</p>
+            <p>Selected as Web Development Intern and created a "Restaurant Bill Generator" as a capstone project by using technologies like HTML, CSS, JavaScript, and Node.js.</p>
+            <button type="button" id="cert1">CERTIFICATE</button>
+        </div>
+        <div class="experience-item">
+            <h3>Cyber Security Intern</h3>
+            <p>Edunet Foundation + IBM Skillsbuild | 15/01/2025 - 26/02/2025</p>
+            <p>Learned Various cyber security concepts and practices, including threat modeling, risk assessment, and incident response. Gained hands-on experience with security tools and techniques.Also performed Stegenography as a capstone Project.</p>
+            <button type="button" id="cert2">CERTIFICATE</button>
+        </div>
+    </section>
+
+    <section id="social">
+        <h2>CONNECT ME</h2>
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="https://www.linkedin.com/in/harshal-ninawe-7a9722296/" target="_blank"><i class="fab fa-linkedin"></i></a>
+            <a href="https://github.com/the-money-19" target="_blank"><i class="fab fa-github"></i></a>
+            <a href="https://www.instagram.com/harshal_xio_/ " target="_blank"><i class="fab fa-instagram"></i></a>
+        </div>
+    </section>
+
+    <!-- Modal for certificates -->
+    <div id="certModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <iframe id="certFrame" src=""></iframe>
+        </div>
+    </div>
+
+    <script>
+        // Get modal elements
+        var modal = document.getElementById("certModal");
+        var iframe = document.getElementById("certFrame");
+        var closeBtn = document.getElementsByClassName("close")[0];
+
+        // Function to open modal with specific PDF
+        function openModal(pdfSrc) {
+            iframe.src = pdfSrc;
+            modal.style.display = "block";
+        }
+
+        // Event listeners for certificate buttons
+        document.getElementById("cert1").addEventListener("click", function() {
+            openModal("certificate VaultofCodes.pdf");
+        });
+
+        document.getElementById("cert2").addEventListener("click", function() {
+            openModal("Completion cyber security.pdf");
+        });
+
+        // Close modal when clicking the close button
+        closeBtn.onclick = function() {
+            modal.style.display = "none";
+            iframe.src = ""; // Clear the iframe src to stop loading
+        }
+
+        // Close modal when clicking outside the modal content
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = "none";
+                iframe.src = "";
+            }
+        }
+    </script>
+</body>
+</html>
